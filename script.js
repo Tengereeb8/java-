@@ -257,8 +257,13 @@ for (let i = 0; i < 40; i++) {
 //   }
 // }
 // console.log(sum);
-// let n = 27;
-// console.log(n * n);
+let n = 27;
+let sum = 1;
+for (i = 1; i < n; i++) {
+  sum *= i;
+}
+console.log(sum);
+
 // const cars = ["porsche", "bmw", "audi", "nord benz", "byd"];
 // console.log(cars.toString());
 // const fruits = ["grape", "apple", "orange", "banana", "kiwi"];
