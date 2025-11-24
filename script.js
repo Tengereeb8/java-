@@ -1,13 +1,13 @@
 // let a = 10;
 // let b = 25;
 // let c = 18;
-// if (a < b && a < c) {
-//   console.log(a);
-// } else if (b < a && b < c) {
-//   console.log(b);
-// } else {
-//   console.log(c);
-// }
+if (a < b && a < c) {
+  console.log(a);
+} else if (b < a && b < c) {
+  console.log(b);
+} else {
+  console.log(c);
+}
 let dun = 85;
 if (dun >= 90) {
   console.log("A");
@@ -257,12 +257,12 @@ for (let i = 0; i < 40; i++) {
 //   }
 // }
 // console.log(sum);
-let n = 27;
-let sum = 1;
-for (i = 1; i < n; i++) {
-  sum *= i;
-}
-console.log(sum);
+// let n = 27;
+// let sum = 1;
+// for (i = 1; i < n; i++) {
+//   sum *= i;
+// }
+// console.log(sum);
 
 // const cars = ["porsche", "bmw", "audi", "nord benz", "byd"];
 // console.log(cars.toString());
@@ -438,3 +438,77 @@ const mass1 = [10, 20, 30, 40];
 const mass2 = [40, 50, 60, 70];
 const resultArray = mass1.concat(mass2);
 console.log(`Нэгтгэсэн массив (Шинэ): ${resultArray}`);
+let n = 5;
+let o = 2;
+let sum = 1;
+for (i = 1; i <= 5; i++) {
+  sum *= o * i;
+}
+console.log(sum);
+let seconds = 0;
+let minutes = 0;
+let hours = 0;
+
+let timer = null; // Holds the setInterval ID
+let isRunning = false; // Tracks if the stopwatch is currently running
+// ----------------------------------------------------
+
+const display = document.getElementById("display");
+const startStopBtn = document.getElementById("startStopBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+function stopWatch() {
+  seconds++;
+
+  // Check if 60 seconds have passed
+  if (seconds / 60 === 1) {
+    seconds = 0;
+    minutes++;
+
+    // Check if 60 minutes have passed
+    if (minutes / 60 === 1) {
+      minutes = 0;
+      hours++;
+    }
+  }
+
+  // Format the time (add a leading zero if the number is less than 10)
+  let displayHours = hours < 10 ? "0" + hours : hours;
+  let displayMinutes = minutes < 10 ? "0" + minutes : minutes;
+  let displaySeconds = seconds < 10 ? "0" + seconds : seconds;
+
+  // Update the display element
+  display.textContent =
+    displayHours + ":" + displayMinutes + ":" + displaySeconds;
+}
+
+startStopBtn.addEventListener("click", function () {
+  if (isRunning) {
+    // If it's running, STOP it:
+    clearInterval(timer); // Stops the timer function from running repeatedly
+    startStopBtn.textContent = "Start";
+    isRunning = false;
+  } else {
+    // If it's stopped, START it:
+    // timer = setInterval(function, milliseconds)
+    timer = setInterval(stopWatch, 1000);
+    startStopBtn.textContent = "Stop";
+    isRunning = true;
+  }
+});
+
+resetBtn.addEventListener("click", function () {
+  // 1. Stop the timer (if running)
+  clearInterval(timer);
+
+  // 2. Reset time variables and state
+  seconds = 0;
+  minutes = 0;
+  hours = 0;
+  timer = null;
+  isRunning = false;
+
+  // 3. Reset the button text and display
+  startStopBtn.textContent = "Start";
+  display.textContent = "00:00:00";
+});

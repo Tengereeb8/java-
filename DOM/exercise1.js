@@ -12,26 +12,15 @@ document.getElementById("resetBtn").addEventListener("click", function () {
   count = 0;
   label.textContent = count;
 });
-// 1. Get the INPUT (Source)
 const inputBox = document.getElementById("myInput");
 
-// 2. Get the OUTPUT (Destination)
 const outputText = document.getElementById("output");
-
-// 3. Add the 'input' listener to the input box.
-// This event fires every time the value changes (i.e., every keystroke).
 inputBox.addEventListener("input", function () {
-  // Get the current value from the input box
   const textTyped = inputBox.value;
 
-  // Set the text of the output span to the value we just got
   outputText.textContent = textTyped;
 });
-// 1. Get the button
 const themeBtn = document.getElementById("themeBtn");
-
-// 2. Select the target element (the entire page body).
-// document.body is a built-in DOM element reference.
 const body = document.body;
 
 themeBtn.addEventListener("click", function () {
@@ -47,4 +36,115 @@ themeBtn.addEventListener("click", function () {
   } else {
     themeBtn.textContent = "Switch to Dark Mode";
   }
+});
+const pass = document.getElementById("passInput");
+const eyeBtn = document.getElementById("eyeBtn");
+eyeBtn.addEventListener("click", function () {
+  if (pass.type === "password") {
+    pass.type = "text";
+    eyeBtn.textContent = "Hide password";
+  } else {
+    pass.type = "password";
+    eyeBtn.textContent = "Show Password";
+  }
+});
+const itemInput = document.getElementById("itemInput");
+const addBtn = document.getElementById("addBtn");
+const shoppingList = document.getElementById("shoppingList"); // The <ul> target
+
+addBtn.addEventListener("click", function () {
+  // Get the text from the input, using .trim() to remove extra spaces
+  const itemName = itemInput.value.trim();
+
+  // Safety Check: Stop the function if the input is empty
+  if (itemName === "") {
+    alert("Please enter a valid item name.");
+    return;
+  }
+
+  // --- The 3 Steps to Adding an Element to the DOM ---
+
+  // 1. CREATE the element (e.g., an <li> tag)
+  const listItem = document.createElement("li");
+
+  // 2. CONFIGURE the element (e.g., set its text content)
+  listItem.textContent = itemName;
+
+  // 3. APPEND (Insert) the element into its parent
+  // The listItem is inserted inside the shoppingList (the <ul>)
+  shoppingList.appendChild(listItem);
+
+  // --- Clean Up ---
+  itemInput.value = ""; // Clear the text box
+  itemInput.focus(); // Put the cursor back in the box (nice user experience!)
+});
+
+// DOM Elements
+// 🚩 FIX: Declare the global state variables here
+let seconds = 0;
+let minutes = 0;
+let hours = 0;
+
+let timer = null; // Holds the setInterval ID
+let isRunning = false; // Tracks if the stopwatch is currently running
+// ----------------------------------------------------
+
+const display = document.getElementById("display");
+const startStopBtn = document.getElementById("startStopBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+function stopWatch() {
+  seconds++;
+
+  // Check if 60 seconds have passed
+  if (seconds / 60 === 1) {
+    seconds = 0;
+    minutes++;
+
+    // Check if 60 minutes have passed
+    if (minutes / 60 === 1) {
+      minutes = 0;
+      hours++;
+    }
+  }
+
+  // Format the time (add a leading zero if the number is less than 10)
+  let displayHours = hours < 10 ? "0" + hours : hours;
+  let displayMinutes = minutes < 10 ? "0" + minutes : minutes;
+  let displaySeconds = seconds < 10 ? "0" + seconds : seconds;
+
+  // Update the display element
+  display.textContent =
+    displayHours + ":" + displayMinutes + ":" + displaySeconds;
+}
+
+startStopBtn.addEventListener("click", function () {
+  if (isRunning) {
+    // If it's running, STOP it:
+    clearInterval(timer); // Stops the timer function from running repeatedly
+    startStopBtn.textContent = "Start";
+    isRunning = false;
+  } else {
+    // If it's stopped, START it:
+    // timer = setInterval(function, milliseconds)
+    timer = setInterval(stopWatch, 1000);
+    startStopBtn.textContent = "Stop";
+    isRunning = true;
+  }
+});
+
+resetBtn.addEventListener("click", function () {
+  // 1. Stop the timer (if running)
+  clearInterval(timer);
+
+  // 2. Reset time variables and state
+  seconds = 0;
+  minutes = 0;
+  hours = 0;
+  timer = null;
+  isRunning = false;
+
+  // 3. Reset the button text and display
+  startStopBtn.textContent = "Start";
+  display.textContent = "00:00:00";
 });
